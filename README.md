@@ -5,6 +5,8 @@ on an Ubuntu 24.04 GitHub-hosted runner with an isolated npm cache.
 The Actions job summary records the exit status, retained installation
 and cache sizes, and the lowest free space observed at two-second intervals.
 
+The [first Ubuntu x64 run](https://github.com/defcron/qvac-install-footprint/actions/runs/46335850667) succeeded with Node 24.16.0 and npm 11.13.0. It retained 1,982,388 KiB in `node_modules` and 896,964 KiB in the npm cache. The largest sampled drop in host free space was 2,881,452 KiB.
+
 Run `bash measure.sh` from this directory on Linux with Node.js, npm,
 and enough temporary space. The script uses and removes a temporary
 directory. The install uses npm's configured registry and runs its usual
