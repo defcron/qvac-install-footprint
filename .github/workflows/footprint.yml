@@ -9,8 +9,13 @@ permissions:
   contents: read
 
 jobs:
-  linux-baseline:
-    runs-on: ubuntu-24.04
+  baseline:
+    name: Measure on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

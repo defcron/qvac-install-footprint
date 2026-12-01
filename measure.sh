@@ -23,6 +23,13 @@ available_kib() { df -Pk "$scratch" | awk 'NR == 2 {print $4}'; }
 directory_kib() {
   if [[ -d "$1" ]]; then du -sk "$1" | awk '{print $1}'; else echo 0; fi
 }
+lockfile_digest() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum package-lock.json
+  else
+    shasum -a 256 package-lock.json
+  fi
+}
 
 before=$(available_kib)
 (
@@ -46,10 +53,11 @@ minimum=$(sort -n samples-kib.txt | head -n 1)
   printf '| Metric | Result |\n| --- | --- |\n'
   printf '| OS and architecture | %s %s |\n' "$(uname -s)" "$(uname -m)"
   printf '| Node and npm | %s / %s |\n' "$(node --version)" "$(npm --version)"
-  printf '| Lockfile SHA-256 | %s |\n' "$(sha256sum package-lock.json | awk '{print $1}')"
+  printf '| Lockfile SHA-256 | %s |\n' "$(lockfile_digest | awk '{print $1}')"
   printf '| npm ci exit status | %s |\n' "$result"
   printf '| Available space before | %s KiB |\n' "$before"
   printf '| Lowest observed available space | %s KiB |\n' "$minimum"
+  printf '| Largest sampled drop in available space | %s KiB |\n' "$((before - minimum))"
   printf '| Available space after | %s KiB |\n' "$after"
   printf '| Retained node_modules | %s KiB |\n' "$(directory_kib node_modules)"
   printf '| Retained npm cache | %s KiB |\n' "$(directory_kib npm-cache)"
